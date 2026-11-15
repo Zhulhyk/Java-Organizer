@@ -46,8 +46,8 @@ public class Organizer {
             throw new OrganizerException("Task description cannot be empty");
         }
         if(priority > maxPriority || priority < minPriority) {
-            throw new OrganizerException("Priority must be from " + minPriority + 
-                    "to " + maxPriority + ".");
+            throw new OrganizerException("Priority must be from " + minPriority
+                    + " to " + maxPriority + ".");
         }
         tasks.add(new Task(description.trim(), priority));
     }

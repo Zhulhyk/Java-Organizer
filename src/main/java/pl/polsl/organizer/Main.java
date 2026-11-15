@@ -1,13 +1,12 @@
 package pl.polsl.organizer;
 
 import javax.swing.SwingUtilities;
-import pl.polsl.controller.Controller;
 
 /**
  * Main class of the program.
  *
  * @author Yaroslav Zhulzhyk
- * @version 1.1
+ * @version 2.0
  */
 public class Main {
 
@@ -16,17 +15,15 @@ public class Main {
     }
 
     /**
-     * Starts the program.
-     * <p>
-     * Parameters, in this order:
-     * <ol>
+     * Starts the program. Parameters are optional start values for the forms:
+     * <ul>
      * <li>{@code task description priority}, e.g. {@code task "Buy milk" 3},
      * priority from 1 to 5</li>
      * <li>{@code contact name email phone}, e.g.
      * {@code contact "Jan Kowalski" jan@mail.pl 123456789}</li>
-     * </ol>
-     * Put values with spaces in quotes. With no parameters or wrong ones
-     * the menu opens.
+     * </ul>
+     * Put values with spaces in quotes. With no parameters the window opens
+     * with empty forms, wrong ones show an error.
      *
      * @param args command line parameters
      */
