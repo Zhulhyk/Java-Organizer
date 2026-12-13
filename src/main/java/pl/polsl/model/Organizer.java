@@ -9,7 +9,7 @@ import java.util.List;
  * Keeps tasks and contacts and checks all data before saving it.
  *
  * @author Yaroslav Zhulzhyk
- * @version 1.1
+ * @version 3.0
  */
 public class Organizer {
      /** Lowest priority. */
@@ -72,7 +72,7 @@ public class Organizer {
      */
      public void markTaskDone(int index) throws OrganizerException{
          checkTaskIndex(index);
-         tasks.get(index).makeDone();
+         tasks.set(index, tasks.get(index).withDone(true));
      }
      
      /**
@@ -86,7 +86,7 @@ public class Organizer {
        OrganizerException{
           checkTaskIndex(taskIndex);
           checkContactsIndex(contactIndex);
-          tasks.get(taskIndex).setContact(contacts.get(contactIndex));
+        tasks.set(taskIndex, tasks.get(taskIndex).withContact(contacts.get(contactIndex)));
      
      }
       /**
@@ -97,7 +97,8 @@ public class Organizer {
      */
      public void unassignContact(int taskIndex) throws OrganizerException{
      checkTaskIndex(taskIndex);
-     tasks.get(taskIndex).setContact(null);
+    tasks.set(taskIndex, tasks.get(taskIndex).withContact(null));
+
      }
      
      /**
@@ -113,7 +114,7 @@ public class Organizer {
         if (deadline == null || deadline.isBefore(LocalDate.now())) {
          throw new OrganizerException("Deadline cannot be empty or in the past.");
         }
-        tasks.get(taskIndex).setDeadLine(deadline);
+       tasks.set(taskIndex, tasks.get(taskIndex).withDeadline(deadline));
         
         }
      
@@ -158,14 +159,36 @@ public class Organizer {
      */
      public void removeContact(int index) throws OrganizerException {
        checkContactsIndex(index);
-       Contact removed = contacts.remove(index);
-       for(Task task : tasks){
-         if (task.getContact() == removed){
-            task.setContact(null);    
-         }
-         
-        }
-    }
+              Contact removed = contacts.remove(index);
+       tasks = new ArrayList<>(tasks.stream()
+               .map(task -> removed.equals(task.contact()) ? task.withContact(null) : task)
+               .toList());
+     }
+     
+     /**
+     * Counts the tasks that are done.
+     *
+     * @return number of done tasks
+     */
+     public long countDoneTasks() {
+         return tasks.stream()
+                 .filter(task -> task.done())
+                 .count();
+     }
+     
+          /**
+     * Gets the names of all contacts, in the same order as the contacts.
+     *
+     * @return list of names
+     */
+     public List<String> getContactNames() {
+         return contacts.stream()
+                 .map(contact -> contact.name())
+                 .toList();
+     }
+     
+     
+     
      
      /**
      * Gets the contacts as a read-only copy.

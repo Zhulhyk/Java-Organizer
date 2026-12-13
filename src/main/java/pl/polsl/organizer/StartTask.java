@@ -1,32 +1,31 @@
 
 package pl.polsl.organizer;
 
+import java.util.List;
+import lombok.RequiredArgsConstructor;
 import pl.polsl.controller.Controller;
+import pl.polsl.model.Organizer;
+import pl.polsl.view.MainFrame;
 
 /**
  * Starts the controller in the Swing thread.
  *
  * @author Yaroslav Zhulzhyk
- * @version 2.0
+ * @version 3.0
  */
+@RequiredArgsConstructor
 public class StartTask implements Runnable {
 
     /** Command line parameters. */
-    private String[] args;
+    private final List<String> args;
 
-    /**
-     * Creates the start task.
-     *
-     * @param args command line parameters
-     */
-    public StartTask(String[] args) {
-        this.args = args;
-    }
+    
 
     /** Creates the controller and opens the window. */
-    @Override
+      @Override
     public void run() {
-        Controller controller = new Controller();
+        Controller controller = new Controller(new Organizer(), new MainFrame());
         controller.start(args);
     }
 }
+

@@ -1,12 +1,13 @@
 package pl.polsl.organizer;
 
+import java.util.List;
 import javax.swing.SwingUtilities;
 
 /**
  * Main class of the program.
  *
  * @author Yaroslav Zhulzhyk
- * @version 2.0
+ * @version 3.0
  */
 public class Main {
 
@@ -28,11 +29,7 @@ public class Main {
      * @param args command line parameters
      */
     
-    
-    
-    
-    
      public static void main(String[] args) {
-        SwingUtilities.invokeLater(new StartTask(args));
+       SwingUtilities.invokeLater(new StartTask(List.of(args)));
     }
 }

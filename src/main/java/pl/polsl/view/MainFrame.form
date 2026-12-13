@@ -190,7 +190,7 @@
                 <Property name="mnemonic" type="int" value="65"/>
                 <Property name="text" type="java.lang.String" value="Add task"/>
                 <Property name="toolTipText" type="java.lang.String" value="Add the task from the form"/>
-                <Property name="actionCommand" type="java.lang.String" value="addTask"/>
+                <Property name="actionCommand" type="java.lang.String" value="ADD_TASK"/>
               </Properties>
             </Component>
             <Container class="javax.swing.JScrollPane" name="jScrollPane2">
@@ -202,15 +202,8 @@
               <SubComponents>
                 <Component class="javax.swing.JTable" name="taskTable">
                   <Properties>
-                    <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
-                      <Table columnCount="6" rowCount="0">
-                        <Column editable="false" title="No." type="java.lang.Object"/>
-                        <Column editable="false" title="Description" type="java.lang.Object"/>
-                        <Column editable="false" title="Priority" type="java.lang.Object"/>
-                        <Column editable="false" title="Deadline" type="java.lang.Object"/>
-                        <Column editable="false" title="Done" type="java.lang.Object"/>
-                        <Column editable="false" title="Contact" type="java.lang.Object"/>
-                      </Table>
+                    <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
+                      <Connection code="createTableModel(List.of(&quot;No.&quot;, &quot;Description&quot;, &quot;Priority&quot;, &quot;Deadline&quot;, &quot;Done&quot;, &quot;Contact&quot;))" type="code"/>
                     </Property>
                     <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
                       <TableColumnModel selectionModel="0">
@@ -262,7 +255,7 @@
                 <Property name="mnemonic" type="int" value="82"/>
                 <Property name="text" type="java.lang.String" value="Remove task"/>
                 <Property name="toolTipText" type="java.lang.String" value="Remove the selected task"/>
-                <Property name="actionCommand" type="java.lang.String" value="removeTask"/>
+                <Property name="actionCommand" type="java.lang.String" value="REMOVE_TASK"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JButton" name="markDoneButton">
@@ -270,7 +263,7 @@
                 <Property name="mnemonic" type="int" value="77"/>
                 <Property name="text" type="java.lang.String" value="Mark done"/>
                 <Property name="toolTipText" type="java.lang.String" value="Mark the selected task as done"/>
-                <Property name="actionCommand" type="java.lang.String" value="markDone"/>
+                <Property name="actionCommand" type="java.lang.String" value="MARK_DONE"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JLabel" name="contactLabel">
@@ -294,20 +287,20 @@
                 <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
               </AuxValues>
             </Component>
-            <Component class="javax.swing.JButton" name="assignButton">
-              <Properties>
-                <Property name="mnemonic" type="int" value="71"/>
-                <Property name="text" type="java.lang.String" value="Assign"/>
-                <Property name="toolTipText" type="java.lang.String" value="Assign the chosen contact to the selected task"/>
-                <Property name="actionCommand" type="java.lang.String" value="assign"/>
-              </Properties>
-            </Component>
             <Component class="javax.swing.JButton" name="unassignButton">
               <Properties>
                 <Property name="mnemonic" type="int" value="85"/>
                 <Property name="text" type="java.lang.String" value="Unassign"/>
                 <Property name="toolTipText" type="java.lang.String" value="Take the contact off the selected task"/>
-                <Property name="actionCommand" type="java.lang.String" value="unassign"/>
+                <Property name="actionCommand" type="java.lang.String" value="UNASSIGN"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JButton" name="assignButton">
+              <Properties>
+                <Property name="mnemonic" type="int" value="71"/>
+                <Property name="text" type="java.lang.String" value="Assign"/>
+                <Property name="toolTipText" type="java.lang.String" value="Assign the chosen contact to the selected task"/>
+                <Property name="actionCommand" type="java.lang.String" value="ASSIGN"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JLabel" name="deadlineLabel">
@@ -331,7 +324,7 @@
                 <Property name="mnemonic" type="int" value="73"/>
                 <Property name="text" type="java.lang.String" value="Set deadline"/>
                 <Property name="toolTipText" type="java.lang.String" value="Set the deadline of the selected task"/>
-                <Property name="actionCommand" type="java.lang.String" value="setDeadline"/>
+                <Property name="actionCommand" type="java.lang.String" value="SET_DEADLINE"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JLabel" name="summaryLabel">
@@ -468,7 +461,7 @@
                 <Property name="mnemonic" type="int" value="79"/>
                 <Property name="text" type="java.lang.String" value="Add contact"/>
                 <Property name="toolTipText" type="java.lang.String" value="Add the contact from the form"/>
-                <Property name="actionCommand" type="java.lang.String" value="addContact"/>
+                <Property name="actionCommand" type="java.lang.String" value="ADD_CONTACT"/>
               </Properties>
             </Component>
             <Container class="javax.swing.JScrollPane" name="jScrollPane1">
@@ -480,13 +473,8 @@
               <SubComponents>
                 <Component class="javax.swing.JTable" name="contactTable">
                   <Properties>
-                    <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
-                      <Table columnCount="4" rowCount="0">
-                        <Column editable="false" title="No." type="java.lang.Object"/>
-                        <Column editable="false" title="Name" type="java.lang.Object"/>
-                        <Column editable="false" title="Email" type="java.lang.Object"/>
-                        <Column editable="false" title="Phone" type="java.lang.Object"/>
-                      </Table>
+                    <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
+                      <Connection code="createTableModel(List.of(&quot;No.&quot;, &quot;Name&quot;, &quot;Email&quot;, &quot;Phone&quot;))" type="code"/>
                     </Property>
                     <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
                       <TableColumnModel selectionModel="0">
@@ -528,7 +516,7 @@
                 <Property name="mnemonic" type="int" value="86"/>
                 <Property name="text" type="java.lang.String" value="Remove contact"/>
                 <Property name="toolTipText" type="java.lang.String" value="Remove the selected contact"/>
-                <Property name="actionCommand" type="java.lang.String" value="removeContact"/>
+                <Property name="actionCommand" type="java.lang.String" value="REMOVE_CONTACT"/>
               </Properties>
             </Component>
           </SubComponents>

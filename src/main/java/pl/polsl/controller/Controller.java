@@ -6,6 +6,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.util.List;
+import lombok.RequiredArgsConstructor;
 import pl.polsl.model.Organizer;
 import pl.polsl.model.OrganizerException;
 import pl.polsl.view.MainFrame;
@@ -15,20 +17,17 @@ import pl.polsl.view.MainFrame;
  * Connects the model with the window. Reacts to buttons and parameters.
  *
  * @author Yaroslav Zhulzhyk
- * @version 2.0
+ * @version 3.0
  */
+@RequiredArgsConstructor
 public class Controller {
       /** The model. */
-    private Organizer model;
+    private final Organizer model;
      /** The view. */
-    private MainFrame view;
+    private final  MainFrame view;
     
     
-    /** Creates the controller with a new model and view. */
-    public Controller() {
-    model = new Organizer();
-    view = new MainFrame();
-    }
+    
     
     
     
@@ -38,7 +37,7 @@ public class Controller {
      *
      * @param args command line parameters, see Main
      */
-  public void start(String[] args) {
+  public void start(List<String> args) {
         view.addButtonListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -59,25 +58,27 @@ public class Controller {
      * @param command action command of the button
      */
   private void handleButton(String command) {
-        switch (command) {
-            case "addTask" -> addTask();
-            case "removeTask" -> removeTask();
-            case "markDone" -> markTaskDone();
-            case "addContact" -> addContact();
-            case "removeContact" -> removeContact();
-            case "assign" -> assignContact();
-            case "unassign" -> unassignContact();
-            case "setDeadline" -> setTaskDeadline();
-            default -> view.showError("Unknown action: " + command);     
+        Command action = Command.valueOf(command);
+        switch (action) {
+            case ADD_TASK -> addTask();
+            case REMOVE_TASK -> removeTask();
+            case MARK_DONE -> markTaskDone();
+            case ADD_CONTACT -> addContact();
+            case REMOVE_CONTACT -> removeContact();
+            case ASSIGN -> assignContact();
+            case UNASSIGN -> unassignContact();
+            case SET_DEADLINE -> setTaskDeadline();
         }
         refresh();
     }
 
   
     /** Shows the current tasks and contacts in the window. */
-    private void refresh() {
+        private void refresh() {
         view.showTasks(model.getTasks());
+        view.showSummary(model.getTasks().size(), model.countDoneTasks());
         view.showContacts(model.getContacts());
+        view.showContactNames(model.getContactNames());
     }
      
     /** Adds a task from the form. */
@@ -172,12 +173,12 @@ public class Controller {
      *
      * @param args command line parameters
      */
-      private void readArgs(String[] args) {
-        if (args.length == 3 && args[0].equals("task")) {
-            view.setTaskForm(args[1], args[2]);
-        } else if (args.length == 4 && args[0].equals("contact")) {
-            view.setContactForm(args[1], args[2], args[3]);
-        } else if (args.length != 0) {
+      private void readArgs(List<String> args) {
+        if (args.size() == 3 && args.get(0).equals("task")) {
+            view.setTaskForm(args.get(1), args.get(2));
+        } else if (args.size() == 4 && args.get(0).equals("contact")) {
+            view.setContactForm(args.get(1), args.get(2), args.get(3));
+        } else if (!args.isEmpty()) {
             view.showError("Wrong parameters. Expected: task description priority"
                     + " or contact name email phone.");
         }
