@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Organizer</title>
+        <meta charset="UTF-8">
+    </head>
+    <body>
+        <h1>Organizer</h1>
+        <p><a href="organizer">Show tasks and contacts</a></p>
+
+        <h2>Tasks</h2>
+        <form action="organizer" method="POST">
+            <input type="hidden" name="action" value="addTask">
+            Description: <input type="text" name="description">
+            Priority (1-5): <input type="number" name="priority">
+            <input type="submit" value="Add task">
+        </form>
+    </body>
+</html>
